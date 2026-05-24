@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+{% block title %}Smartfonlar — MOBILE SHOP{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block extra_styles %}
+/* ── HERO ── */
+.list-hero {
+    padding: 64px 0 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+}
+.hero-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -4px;
+    color: var(--text);
+}
+.hero-heading .hl { color: var(--accent); }
+.hero-sub {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 340px;
+    line-height: 1.65;
+}
+.hero-stats { display: flex; gap: 36px; }
+.stat-item { text-align: right; }
+.stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+}
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
+
+/* ── TOOLBAR ── */
+.list-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+.toolbar-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 2px;
+}
+.filter-chip {
+    padding: 6px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+}
+.filter-chip:hover { border-color: rgba(200,255,0,0.3); color: var(--text); }
+.filter-chip.active { background: var(--accent); color: #0a0a0f; border-color: var(--accent); font-weight: 500; }
+.toolbar-sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+.sort-wrap { margin-left: auto; position: relative; }
+.sort-wrap::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 10px;
+    color: var(--muted);
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.sort-select {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    padding: 8px 36px 8px 14px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    transition: border-color 0.2s;
+}
+.sort-select:focus { border-color: rgba(200,255,0,0.4); }
+
+/* ── PHONE GRID ── */
+.phone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-top: none;
+}
+.phone-card {
+    background: var(--bg);
+    padding: 28px 26px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+.phone-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% -20%, rgba(200,255,0,0.05) 0%, transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+}
+.phone-card:hover { background: var(--hover); }
+.phone-card:hover::after { opacity: 1; }
+
+.card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+.card-brand-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.card-img-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0 28px;
+}
+.phone-mockup {
+    width: 100px; height: 150px;
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+.phone-card:hover .phone-mockup { transform: translateY(-6px) scale(1.03); }
+.phone-mockup::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    width: 32px; height: 5px;
+    background: var(--card);
+    border-radius: 3px;
+}
+.phone-mockup img {
+    width: 76px; height: 110px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+.phone-mockup-icon {
+    font-size: 30px;
+    color: var(--muted);
+    opacity: 0.35;
+}
+
+.card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+.card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.55;
+    margin-bottom: 22px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.card-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+.card-view-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.card-view-btn:hover { background: #d4ff20; transform: scale(1.1); }
+.card-view-btn i { color: #0a0a0f; font-size: 14px; }
+
+/* ── EMPTY ── */
+.list-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 100px 40px;
+    background: var(--bg);
+}
+.list-empty-icon { font-size: 52px; color: var(--muted); opacity: 0.2; margin-bottom: 18px; }
+.list-empty p  { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="list-hero">
+    <div>
+        <h1 class="hero-heading">
+            SMART<br><span class="hl">PHONES</span><br>DO'KONI
+        </h1>
+        <p class="hero-sub">Eng zamonaviy modellar, qulay narxlar va tez yetkazib berish.</p>
+    </div>
+    <div class="hero-stats">
+        <div class="stat-item">
+            <div class="stat-num">{{ phones.count }}</div>
+            <div class="stat-label">Mahsulot</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">5★</div>
+            <div class="stat-label">Reyting</div>
+        </div>
+    </div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="list-toolbar">
+    <span class="toolbar-label">Brend:</span>
+    <a href="?brand=" class="filter-chip {% if not request.GET.brand %}active{% endif %}">Barchasi</a>
+    <a href="?brand=Apple"   class="filter-chip {% if request.GET.brand == 'Apple' %}active{% endif %}">Apple</a>
+    <a href="?brand=Samsung" class="filter-chip {% if request.GET.brand == 'Samsung' %}active{% endif %}">Samsung</a>
+    <a href="?brand=Xiaomi"  class="filter-chip {% if request.GET.brand == 'Xiaomi' %}active{% endif %}">Xiaomi</a>
+    <a href="?brand=Google"  class="filter-chip {% if request.GET.brand == 'Google' %}active{% endif %}">Google</a>
+    <div class="toolbar-sep"></div>
+    <div class="sort-wrap">
+        <select class="sort-select" onchange="location.href='?sort='+this.value">
+            <option value="default"    {% if request.GET.sort == 'default' or not request.GET.sort %}selected{% endif %}>Standart</option>
+            <option value="price_asc"  {% if request.GET.sort == 'price_asc' %}selected{% endif %}>Narx: arzon →</option>
+            <option value="price_desc" {% if request.GET.sort == 'price_desc' %}selected{% endif %}>Narx: qimmat →</option>
+            <option value="name"       {% if request.GET.sort == 'name' %}selected{% endif %}>Nom bo'yicha</option>
+        </select>
+    </div>
+</div>
+
+<!-- GRID -->
+<div class="phone-grid">
+    {% for phone in phones %}
+    <div class="phone-card">
+        <div class="card-top-row">
+            <span class="card-brand-tag">{{ phone.brand }}</span>
+            <span class="ms-badge badge-new">YANGI</span>
+        </div>
+        <div class="card-img-box">
+            <div class="phone-mockup">
+                {% if phone.image %}
+                    <img src="{{ phone.image.url }}" alt="{{ phone.name }}">
+                {% else %}
+                    <i class="fa-solid fa-mobile-screen phone-mockup-icon"></i>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-name">{{ phone.name }}</div>
+        <div class="card-desc">{{ phone.description|default:"Qurilma haqida ma'lumot kiritilmagan." }}</div>
+        <div class="card-footer">
+            <span class="card-price">${{ phone.price }}</span>
+            <a href="{% url 'phone_detail' phone.pk %}" class="card-view-btn" aria-label="Ko'rish">
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="list-empty">
+        <div class="list-empty-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <p>Hozircha do'konda telefonlar mavjud emas.</p>
+        <a href="{% url 'phone_create' %}" class="ms-btn ms-btn-primary">
+            <i class="fa-solid fa-plus"></i> Birinchi telefonni qo'shing
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+{% block title %}{{ phone.brand }} {{ phone.name }} — MOBILE SHOP{% endblock %}
+
+{% block extra_styles %}
+.detail-wrap {
+    padding-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* ── LEFT: IMAGE PANEL ── */
+.detail-img-panel {
+    position: sticky;
+    top: 88px;
+}
+.detail-img-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+.detail-img-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(200,255,0,0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+.detail-img-box img {
+    max-width: 75%;
+    max-height: 75%;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    transition: transform 0.4s ease;
+}
+.detail-img-box:hover img { transform: scale(1.03) translateY(-4px); }
+
+.detail-mockup {
+    width: 140px; height: 210px;
+    background: var(--surface);
+    border-radius: 26px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+.detail-mockup::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    width: 44px; height: 6px;
+    background: var(--card);
+    border-radius: 3px;
+}
+.detail-mockup i { font-size: 52px; color: var(--muted); opacity: 0.3; }
+
+.detail-img-label {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+/* ── RIGHT: INFO PANEL ── */
+.detail-info { padding-top: 8px; }
+
+.detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+.detail-breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.detail-breadcrumb a:hover { color: var(--accent); }
+.breadcrumb-sep { opacity: 0.4; }
+
+.detail-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.detail-brand {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 100px;
+}
+
+.detail-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 24px;
+}
+
+.detail-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+}
+.detail-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -1px;
+}
+.detail-price-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+}
+
+.detail-desc-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+.detail-desc {
+    font-size: 15px;
+    color: rgba(240,240,245,0.7);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 36px;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.detail-actions .ms-btn { font-size: 14px; padding: 12px 24px; border-radius: 12px; }
+.ms-btn-primary-lg {
+    flex: 1;
+    min-width: 160px;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-weight: 600;
+    justify-content: center;
+}
+.ms-btn-primary-lg:hover { background: #d4ff20; }
+
+@media (max-width: 768px) {
+    .detail-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .detail-img-panel { position: static; }
+}
+{% endblock %}
+
+{% block content %}
+
+<div class="detail-wrap">
+
+    <!-- LEFT -->
+    <div class="detail-img-panel">
+        <div class="detail-img-box">
+            {% if phone.image %}
+                <img src="{{ phone.image.url }}" alt="{{ phone.brand }} {{ phone.name }}">
+            {% else %}
+                <div class="detail-mockup">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                </div>
+            {% endif %}
+        </div>
+        <div class="detail-img-label">{{ phone.brand }} · {{ phone.name }}</div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="detail-info">
+
+        <div class="detail-breadcrumb">
+            <a href="{% url 'phone_list' %}">Do'kon</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>{{ phone.brand }}</span>
+            <span class="breadcrumb-sep">/</span>
+            <span>{{ phone.name }}</span>
+        </div>
+
+        <div class="detail-brand-row">
+            <span class="detail-brand">{{ phone.brand }}</span>
+            <span class="ms-badge badge-new">MAVJUD</span>
+        </div>
+
+        <h1 class="detail-name">{{ phone.name }}</h1>
+
+        <div class="detail-price-row">
+            <span class="detail-price">${{ phone.price }}</span>
+            <span class="detail-price-label">Hozirgi narx</span>
+        </div>
+
+        <p class="detail-desc-label">Tavsif</p>
+        <p class="detail-desc">
+            {{ phone.description|default:"Bu qurilma haqida qo'shimcha ma'lumot kiritilmagan. Tahrirlash tugmasini bosib ma'lumot qo'shing." }}
+        </p>
+
+        <div class="detail-actions">
+            <a href="{% url 'phone_list' %}" class="ms-btn ms-btn-outline">
+                <i class="fa-solid fa-arrow-left fa-sm"></i> Orqaga
+            </a>
+            <a href="{% url 'phone_update' phone.pk %}" class="ms-btn ms-btn-outline">
+                <i class="fa-solid fa-pen fa-sm"></i> Tahrirlash
+            </a>
+            <a href="{% url 'phone_delete' phone.pk %}" class="ms-btn ms-btn-danger">
+                <i class="fa-solid fa-trash fa-sm"></i> O'chirish
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

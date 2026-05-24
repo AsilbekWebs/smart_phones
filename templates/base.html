@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MOBILE SHOP{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:       #0a0a0f;
+            --surface:  #111118;
+            --card:     #16161f;
+            --hover:    #1c1c28;
+            --accent:   #c8ff00;
+            --accent2:  #7c3aed;
+            --text:     #f0f0f5;
+            --muted:    #6b6b85;
+            --border:   rgba(255,255,255,0.07);
+            --radius:   14px;
+            --radius-sm:8px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .ms-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            gap: 24px;
+        }
+
+        .ms-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ms-logo-dot {
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.5; transform: scale(1.4); }
+        }
+
+        .ms-nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+            margin-left: auto;
+        }
+
+        .ms-nav-links a {
+            font-size: 13px;
+            padding: 7px 16px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .ms-nav-links a:hover,
+        .ms-nav-links a.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(200,255,0,0.06);
+        }
+
+        .ms-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .ms-btn-primary {
+            background: var(--accent);
+            color: #0a0a0f;
+        }
+        .ms-btn-primary:hover { background: #d4ff20; transform: translateY(-1px); }
+
+        .ms-btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .ms-btn-outline:hover { background: var(--hover); border-color: rgba(255,255,255,0.15); }
+
+        .ms-btn-danger {
+            background: transparent;
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #f87171;
+        }
+        .ms-btn-danger:hover { background: rgba(239,68,68,0.08); }
+
+        /* ── MAIN WRAPPER ── */
+        .ms-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        /* ── CARD ── */
+        .ms-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        /* ── PAGE FADE-IN ── */
+        .ms-page { animation: fadeUp 0.4s ease both; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── BADGE ── */
+        .ms-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 100px;
+        }
+        .badge-new  { background: rgba(200,255,0,0.1);  color: var(--accent);  border: 1px solid rgba(200,255,0,0.2); }
+        .badge-hot  { background: rgba(239,68,68,0.1);  color: #f87171;        border: 1px solid rgba(239,68,68,0.2); }
+        .badge-sale { background: rgba(124,58,237,0.1); color: #a78bfa;        border: 1px solid rgba(124,58,237,0.2); }
+
+        /* ── FORM INPUTS ── */
+        .ms-input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 15px;
+            padding: 11px 16px;
+            font-family: 'DM Sans', sans-serif;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        .ms-input:focus  { border-color: rgba(200,255,0,0.5); }
+        .ms-input::placeholder { color: var(--muted); }
+
+        select.ms-input { cursor: pointer; appearance: none; }
+
+        .ms-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .ms-field { margin-bottom: 20px; }
+
+        /* ── TOAST ── */
+        .ms-toast {
+            position: fixed;
+            bottom: 28px; right: 28px;
+            z-index: 999;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(80px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .ms-toast.show { transform: translateY(0); opacity: 1; }
+        .ms-toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar       { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3a3a50; }
+
+        {% block extra_styles %}{% endblock %}
+    </style>
+</head>
+<body>
+
+<nav class="ms-nav">
+    <a class="ms-logo" href="{% url 'phone_list' %}">
+        <div class="ms-logo-dot"></div>
+        MOBILE SHOP
+    </a>
+    <ul class="ms-nav-links">
+        <li><a href="{% url 'phone_list' %}" class="{% block nav_home %}{% endblock %}">
+            <i class="fa-solid fa-house fa-sm"></i> Bosh sahifa
+        </a></li>
+        <li><a href="{% url 'phone_create' %}" class="{% block nav_add %}{% endblock %}">
+            <i class="fa-solid fa-plus fa-sm"></i> Qo'shish
+        </a></li>
+    </ul>
+</nav>
+
+<main class="ms-main">
+    <div class="ms-page">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<div class="ms-toast" id="ms-toast">
+    <div class="ms-toast-dot"></div>
+    <span id="ms-toast-msg">Bajarildi!</span>
+</div>
+
+<script>
+function showToast(msg, color) {
+    const t = document.getElementById('ms-toast');
+    const dot = t.querySelector('.ms-toast-dot');
+    document.getElementById('ms-toast-msg').textContent = msg;
+    if (color) dot.style.background = color;
+    t.classList.add('show');
+    setTimeout(() => { t.classList.remove('show'); dot.style.background = ''; }, 2800);
+}
+</script>
+
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
